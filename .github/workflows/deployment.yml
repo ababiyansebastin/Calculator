@@ -1,15 +1,15 @@
 name : Prepare deployment artefacts
 # Both workflows must be present on the repository ’ s default branch .
-on :
-  workflow_run :
-    workflows : [" Automated Release "]
-    types : [completed]
+on:
+  workflow_run:
+    workflows: [" Automated Release "]
+    types: [completed]
 
 permissions:
   contents: write
 
 jobs:
-  build-deployment-artefacts :
+  build-deployment-artefacts:
     if: >-
       github.event.workflow_run.conclusion == ’success’ &&
       github.event.workflow_run.event == ’push’
