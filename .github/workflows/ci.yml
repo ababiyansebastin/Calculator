@@ -2,7 +2,7 @@ name: Calculator CI
 
 on:
   push:
-    branches: [coursework-branch, main]
+    branches: [coursework-branch]
   pull_request:
     branches: [main]
 permissions:
