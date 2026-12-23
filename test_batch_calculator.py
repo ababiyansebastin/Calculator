@@ -10,11 +10,11 @@ def test_add_positive_and_negative_numbers():
 def test_subtract_with_decimals():
 	status, result, error = process_calculation("subtract","6.6","2.2")
 	assert status == "OK"
-	assert result == pytest.approx(3.3)
+	assert result == pytest.approx(4.4)
 	assert error == ""
 
 def test_multiply_with_whitespace_and_zero():
-	assert process_calculation(" multiply\t", " -2.5", " 5 " == ("OK", -10, "")
+	assert process_calculation(" multiply\t", " -2.5", " 5 ") == ("OK", -12.5, "")
 	assert process_calculation("multiply", "0", "-99.9") == ("OK", 0.0, "")
 
 def test_divide_valid_decimals():
