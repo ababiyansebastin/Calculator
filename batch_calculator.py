@@ -16,24 +16,26 @@ def process_calculation(operation, a_text, b_text):
 	"divide": divide,
     }
 
-    op = str(operation).strip().lower()
-    a = float(str(a_text).strip())
-    b = float(str(b_text).strip())
-  
+    if not isinstance(operation, str):
+        return ("ERROR", "", "UNKNOWN_OPERATION")
+    op = str(operation).strip()
+    if op not in operations:
+        return ("ERROR", "", "UNKNOWN_OPERATION")
+
+    try:
+        a = float(str(a_text).strip())
+        b = float(str(b_text).strip())
+    except ValueError:
+        return ("ERROR", "", "INVALID_NUMBER")
+
+    if a != a or b != b or abs(a) == float("inf") or abs(b) == float("inf"):
+       return ("ERROR", "", "INVALID_NUMBER")
     if op == "divide" and b == 0:
-        return ("ERROR", "", "DIVISION_BY_ZERO")
+       return ("ERROR", "", "DIVISION_BY_ZERO")
 
     result = operations[op](a,b)
     return("OK", result, "")
 
 
 
-"""  Inputs are strings. Trim whitespace and use the four imported lab functions.
-    Success: ("OK", numeric_result, "").
-    The error_code is empty on success because there is no error to report.
-    Error: ("ERROR", "", error_code).
 
-    Check errors in order: UNKNOWN_OPERATION, INVALID_NUMBER, DIVISION_BY_ZERO.
-    See the brief for the full contract. You may add small helper functions.
-    """
-  
