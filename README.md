@@ -20,7 +20,7 @@ batch calculations from 'data/' are given according to the 'requirements.md'
 resused lab material: 'calculator.py', the test 'test_calculator.py', documents including the 'README.md' and REQUIREMENTS.md' and 'run.sh' and 'check.sh'
 coursework material given: 'batch_runner.py', batch_calculator.py
 
-##prerequisits
+## prerequisits
 activate pytest environment: source /opt/python-venv/sccm-4910/bin/activate
 
 run the check.sh through the terminal - type:
@@ -32,12 +32,13 @@ chmod +x check.sh hooks/pre-commit
 cp hooks/pre-commit .git/hooks/pre-commit
 chmod +x .git/hooks/pre-commit
 
-##Dockerfile
+## Dockerfile
 build the image using: 
 docker build -t calculator-batch1.0 . 
 
 to get the input from data/ and output it into evidence/ :
 normal: docker run --rm -v "$(pwd)/data:/app/data:z" -v "$(pwd)/evidence:/app/evidence:z" localhost/calculator-batch:1.0 data/normal.csv evidence/docker-normal-results.csv
+
 mixed: docker run --rm -v "$(pwd)/data:/app/data:z" -v "$(pwd)/evidence:/app/evidence:z" localhost/calculator-batch:1.0 data/mixed.csv evidence/docker-mixed-results.csv
 
 
