@@ -9,7 +9,7 @@
 reused lab files: 'calculator.py', 'test_calculator.py', 'README.md', 'REQUIREMENTS.md', 'run.sh', 'check.sh.' which come from previous labs; new files: 'batch_runner.py', 'batch_calculator.py', 'data/' and 'EVIDENCE.md']
 
 - Feature branch and PR: 
-coursework-branch, https://github.com/ababiyansebastin/Calculator/tree/coursework-branch and https://github.com/ababiyansebastin/Calculator/pull/7/changes/1052a6c640477f3e87a1e52fd27b260693772ec6 (/home/babiyans/h-drive/Calculator/evidence/PR coursework-branch to main.png)
+coursework-branch, https://github.com/ababiyansebastin/Calculator/tree/coursework-branch and https://github.com/ababiyansebastin/Calculator/pull/7/changes/1052a6c640477f3e87a1e52fd27b260693772ec6 (evidence/PR coursework-branch to main.png)
 
 - Self-review: 40 files changed, 883 insertions(+), 11 deletions(-), created test_batch_calculator.py and edited batch_calculator.py to fullfill the requirements of the courework brief
 
@@ -33,20 +33,20 @@ failed: ran: 'python3 -m pytest -v > evidence/local-before.txt 2>&1' (failed onc
 passing: ran: 'python3 -m pytest -v > evidence/local-after.txt 2>&1 (passing: saved in evidence/local-after.txt)
 
 - Failing/passing CI runs: 
-failed CI run: https://github.com/ababiyansebastin/Calculator/actions/runs/51047115278, 79a35d6, /home/babiyans/h-drive/Calculator/evidence/ci division by zero failure .png
-passing CI run: https://github.com/ababiyansebastin/Calculator/actions/runs/51071652190, 38bc66d, /home/babiyans/h-drive/Calculator/evidence/CI division by zero success .png
+failed CI run: https://github.com/ababiyansebastin/Calculator/actions/runs/51047115278, 79a35d6, evidence/ci division by zero failure .png
+passing CI run: https://github.com/ababiyansebastin/Calculator/actions/runs/51071652190, 38bc66d, evidence/CI division by zero success .png
 
 - CI diagnosis: 
 event: 'push' | runner: 'ubuntu-latest' | job: 'tests' | failed step: 'run step' | log message: 'FAILED test_batch_calculator.py::test_divide_by_zero_returns_error - NotImplementedError: complete process_calculation for the coursework'
 
-- Cause and implementation fix: the divison by zero was not implemented in the batch_calculator.py, only the test_batch_calculator.py and so the test was not executable.
+- Cause and implementation fix: the divison by zero was not implemented in the batch_calculator.py, only the test_batch_calculator.py and so the test was not executable as it caused a NotImplementedError byt the process_calculation.
 
 ## 3. Repeatable checks and local hook
 
 - Common check script: 
 
-/home/babiyans/h-drive/Calculator/.#check.sh
-/home/babiyans/h-drive/Calculator/check.sh
+chmod +x check.sh
+./check.sh
 
 - Prerequisites and hook installation: 
 
@@ -66,7 +66,7 @@ event: 'push' | runner: 'ubuntu-latest' | job: 'tests' | failed step: 'run step'
 
 - Blocked commit attempt: 
 before block commit: 
-'be318237f1fc679b53f477468c4e0d98eac801c0' | git status -s
+'be318237f1fc679b53f477468c4e0d98eac801c0' | git status -s: m batch_calculator.py
 after block commit: 
 FAILED test_batch_calculator.py::test_invalid_number_cases - AssertionError: assert ('ERROR', '', 'WRONG_NUMBER') == ('ERROR', '',...VAL...
 FAILED test_batch_calculator.py::test_error_priority_order - AssertionError: assert ('ERROR', '', 'WRONG_NUMBER') == ('ERROR', '',...VAL...
@@ -112,19 +112,18 @@ python version: container image - python:3.11-slim | host python - python 3.12.3
 
 ## 5. Container checks in CI during development
 
-- Checked-out source commit and CI run: [hash, URL and saved file in evidence/]
-- Test gate, image build and smoke-test outcomes: [steps and results]
-- Smoke fixture and expected-output check: [paths and what is asserted]
-- Failure handling: [why failed tests stop the build and wrong output fails CI]
+- Checked-out source commit and CI run: 
+9f6515f0cc275429af82d118e093abce0255a96b
+https://github.com/ababiyansebastin/Calculator/actions/runs/51336186124
+- Test gate, image build and smoke-test outcomes: test gate - bash check.sh which passes all the 16 tests, image built: calculator-batch:1.0
+- Smoke fixture and expected-output check: no committed CI smoke fixture or automated CSV comparison script added to 'ci.yml'
+
 
 ## 6. Reproduction notes
 
-- Checkout tested during development: [commit]
-- Documented setup and commands tried: [README reference]
-- Outcome and any limitations: [your results]
+- Checkout tested during development: 9f6515f0cc275429af82d118e093abce0255a96b
+- Documented setup and commands tried: followed the prerequisites of implementing the 'hook' and 'check.sh' and the 'dockerfile' inside a fresh clone
+- Outcome and any limitations: All 16 test passed the 'QUALITY GATE PASSED' and data/normal.csv gave a result of 6/6 passed, the hook isn't automatically enabled and you also have to activate pytest upon accessing a fresh repo.
 
-The final fresh checkout must test the declared release commit. Record its
-outcome in `SUBMISSION.txt` after the documentation is committed, CI passes
-and the final commit is tagged. Do not create another commit just to insert
-that commit's own hash or CI-run URL into this file.
+
 

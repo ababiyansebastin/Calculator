@@ -41,5 +41,6 @@ normal: docker run --rm -v "$(pwd)/data:/app/data:z" -v "$(pwd)/evidence:/app/ev
 
 mixed: docker run --rm -v "$(pwd)/data:/app/data:z" -v "$(pwd)/evidence:/app/evidence:z" localhost/calculator-batch:1.0 data/mixed.csv evidence/docker-mixed-results.csv
 
-
+##AI use 
+not used AI for my work
 
