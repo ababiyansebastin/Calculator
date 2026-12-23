@@ -20,7 +20,7 @@ batch calculations from 'data/' are given according to the 'requirements.md'
 resused lab material: 'calculator.py', the test 'test_calculator.py', documents including the 'README.md' and REQUIREMENTS.md' and 'run.sh' and 'check.sh'
 coursework material given: 'batch_runner.py', batch_calculator.py
 
-##prerequisits
+## prerequisits
 activate pytest environment: source /opt/python-venv/sccm-4910/bin/activate
 
 run the check.sh through the terminal - type:
@@ -32,7 +32,7 @@ chmod +x check.sh hooks/pre-commit
 cp hooks/pre-commit .git/hooks/pre-commit
 chmod +x .git/hooks/pre-commit
 
-##Dockerfile
+## Dockerfile
 build the image using: 
 docker build -t calculator-batch1.0 . 
 
