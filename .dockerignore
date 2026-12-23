@@ -1,0 +1,7 @@
+.git
+.venv
+venv
+__pyache__
+.pytest_chache
+evidence
+hooks
