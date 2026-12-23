@@ -1,19 +1,5 @@
  Coursework evidence
 
-Use these headings to organise your own results and explanations. Replace
-bracketed prompts and remove unused prompts. Supplied headings are permitted
-reuse; the evidence and explanation must be your own. Refer to short saved
-logs rather than pasting entire CI logs.
-
-Staff will not open your private GitHub repository. Save PR pages and CI
-runs as PDFs or screenshots, with short log excerpts, in `evidence/` and
-give their paths below alongside the URLs.
-
-Complete and commit this file with your other documentation before the final
-release checks. Record the final release hash, CI run and fresh-checkout outcome
-in the separately submitted `SUBMISSION.txt`, outside the repository, and
-submit the final CI run as a separate PDF or screenshot.
-
 ## 1. Starting point and Git review
 
 - Starting commit: 
@@ -90,7 +76,9 @@ FAILED test_batch_calculator.py::test_error_priority_order - AssertionError: ass
 QUALITY GATE PASSED
 [coursework-branch 54e573c]
 
-- Hook limitations and independent CI checks: the limitation is everytime the repository is cloned, you'll have to install the hook.
+- Hook limitations and independent CI checks:
+it gives early feedback by catching any failures on the terminal before the commit is saved but they can be deleted, and everytime the repository is cloned, you'll have to install the hook. 
+the CI check makes sure the check script that is run is being run every-time without it being skipped.
 
 The hook may use the same failure case as section 2 or another case. A blocked
 commit attempt has no new commit hash; identify its base commit and changes.
@@ -101,9 +89,13 @@ commit attempt has no new commit hash; identify its base commit and changes.
 native: ran:'python3 batch_runner.py data/normal.csv evidence/normal-results.csv' and output saved to 'evidence/normal-results.csv'
 mixed: ran: 'python3 batch_runner.py data/mixed.csv evidence/mixed-results.csv'
 
-- Container build/run commands and image tag: [README reference or commands]
+- Container build/run commands and image tag: built image 'calculator-batch:1.0' using:
+for normal.csv : 'docker run --rm -v "$(pwd)/data:/app/data:z" -v "$(pwd)/evidence:/app/evidence:z" localhost/calculator-batch:1.0 data/normal.csv evidence/docker-normal-results.csv'
+for mixed.csv : 'docker run --rm -v "$(pwd)/data:/app/data:z" -v "$(pwd)/evidence:/app/evidence:z" localhost/calculator-batch:1.0 data/mixed.csv evidence/docker-mixed-results.csv'
 
-- Input/output transfer: [how files enter and leave the container]
+- Input/output transfer: 
+enters the data folder to recieve the input: '-v "$(pwd)/data:/app/data:z"'
+output then put into the evidence folder: '-v "$(pwd)/evidence:/app/evidence:z"' 
 
 - Mixed-run interpretation: 
 Processed 8 records: 4 succeeded, 4 failed 
@@ -114,7 +106,9 @@ Record 5: INVALID_NUMBER
 Record 8: INVALID_NUMBER
 
 
-- Python version and Docker environment: [what you used]
+- Python version and Docker environment: 
+docker environment: podman version 4.9.3
+python version: container image - python:3.11-slim | host python - python 3.12.3
 
 ## 5. Container checks in CI during development
 
@@ -133,3 +127,4 @@ The final fresh checkout must test the declared release commit. Record its
 outcome in `SUBMISSION.txt` after the documentation is committed, CI passes
 and the final commit is tagged. Do not create another commit just to insert
 that commit's own hash or CI-run URL into this file.
+

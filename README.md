@@ -32,4 +32,13 @@ chmod +x check.sh hooks/pre-commit
 cp hooks/pre-commit .git/hooks/pre-commit
 chmod +x .git/hooks/pre-commit
 
+##Dockerfile
+build the image using: 
+docker build -t calculator-batch1.0 . 
+
+to get the input from data/ and output it into evidence/ :
+normal: docker run --rm -v "$(pwd)/data:/app/data:z" -v "$(pwd)/evidence:/app/evidence:z" localhost/calculator-batch:1.0 data/normal.csv evidence/docker-normal-results.csv
+mixed: docker run --rm -v "$(pwd)/data:/app/data:z" -v "$(pwd)/evidence:/app/evidence:z" localhost/calculator-batch:1.0 data/mixed.csv evidence/docker-mixed-results.csv
+
+
 
