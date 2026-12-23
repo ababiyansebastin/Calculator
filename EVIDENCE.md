@@ -23,9 +23,10 @@ submit the final CI run as a separate PDF or screenshot.
 reused lab files: 'calculator.py', 'test_calculator.py', 'README.md', 'REQUIREMENTS.md', 'run.sh', 'check.sh.' which come from previous labs; new files: 'batch_runner.py', 'batch_calculator.py', 'data/' and 'EVIDENCE.md']
 
 - Feature branch and PR: 
-coursework-branch, https://github.com/ababiyansebastin/Calculator/tree/coursework-branch and saved PR in file]
+coursework-branch, https://github.com/ababiyansebastin/Calculator/tree/coursework-branch and https://github.com/ababiyansebastin/Calculator/pull/7/changes/1052a6c640477f3e87a1e52fd27b260693772ec6 (/home/babiyans/h-drive/Calculator/evidence/PR coursework-branch to main.png)
 
-- Self-review: [what you checked in the diff and the outcome]
+- Self-review: 40 files changed, 883 insertions(+), 11 deletions(-), created test_batch_calculator.py and edited batch_calculator.py to fullfill the requirements of the courework brief
+
 
 ## 2. Test failure, diagnosis and fix
 
@@ -56,11 +57,40 @@ event: 'push' | runner: 'ubuntu-latest' | job: 'tests' | failed step: 'run step'
 
 ## 3. Repeatable checks and local hook
 
-- Common check script: [path and invocation used locally and in CI]
-- Prerequisites and hook installation: [commands or README reference]
-- Blocked commit attempt: [short transcript, base commit and working-tree state]
-- Permitted commit after the fix: [short transcript and resulting hash]
-- Hook limitations and independent CI checks: [your explanation]
+- Common check script: 
+
+/home/babiyans/h-drive/Calculator/.#check.sh
+/home/babiyans/h-drive/Calculator/check.sh
+
+- Prerequisites and hook installation: 
+
+- # Acknowledgements (my README.md)
+  resused lab material: 'calculator.py', the test 'test_calculator.py', documents including the 'README.md' and REQUIREMENTS.md' and 'run.sh' and 'check.sh'
+- #prerequisits (my README.md)
+  activate pytest environment: source /opt/python-venv/sccm-4910/bin/activate
+
+  run the check.sh through the terminal - type:
+  chmod +x check.sh
+  ./check.sh
+
+  install the hook through the terminal everytime you clone - type:
+  chmod +x check.sh hooks/pre-commit
+  cp hooks/pre-commit .git/hooks/pre-commit
+  chmod +x .git/hooks/pre-commit
+
+- Blocked commit attempt: 
+before block commit: 
+'be318237f1fc679b53f477468c4e0d98eac801c0' | git status -s
+after block commit: 
+FAILED test_batch_calculator.py::test_invalid_number_cases - AssertionError: assert ('ERROR', '', 'WRONG_NUMBER') == ('ERROR', '',...VAL...
+FAILED test_batch_calculator.py::test_error_priority_order - AssertionError: assert ('ERROR', '', 'WRONG_NUMBER') == ('ERROR', '',...VAL...
+
+
+- Permitted commit after the fix: 54e573cbaab68189a36b763c40998bc5097ff4e6
+QUALITY GATE PASSED
+[coursework-branch 54e573c]
+
+- Hook limitations and independent CI checks: the limitation is everytime the repository is cloned, you'll have to install the hook.
 
 The hook may use the same failure case as section 2 or another case. A blocked
 commit attempt has no new commit hash; identify its base commit and changes.
